@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Questionnaire</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section class="card" id="questionnaire" aria-label="Questionnaire">
+        <header class="progress-wrap">
+          <p class="progress-text" id="progressText">Question 1 / 5</p>
+          <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressBar">
+            <span id="progressFill"></span>
+          </div>
+        </header>
+
+        <form id="quizForm" novalidate>
+          <article class="slide is-active" data-step="1">
+            <h1>Comment t'appelles-tu ?</h1>
+            <label for="name" class="visually-hidden">Ton prenom</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Ton prenom" required />
+          </article>
+
+          <article class="slide" data-step="2" hidden>
+            <h1>Mendez sur Instagram.</h1>
+            <label for="instagram" class="visually-hidden">Ton Instagram</label>
+            <input id="instagram" name="instagram" type="text" placeholder="@toncompte" required />
+          </article>
+
+          <article class="slide" data-step="3" hidden>
+            <h1>Comment te sens-tu face aux atrocites qui se passent dans le monde ?</h1>
+            <label for="worldFeel" class="visually-hidden">Ton ressenti</label>
+            <textarea id="worldFeel" name="worldFeel" rows="4" placeholder="Ecris ton ressenti" required></textarea>
+          </article>
+
+          <article class="slide" data-step="4" hidden>
+            <h1>Te sens-tu seul ?</h1>
+            <fieldset>
+              <legend class="visually-hidden">Te sens-tu seul</legend>
+              <label class="option"><input type="radio" name="alone" value="Oui" required /> Oui</label>
+              <label class="option"><input type="radio" name="alone" value="Non" required /> Non</label>
+            </fieldset>
+          </article>
+
+          <article class="slide" data-step="5" hidden>
+            <h1>Serais-tu pret a accepter l'aide et l'accompagnement ?</h1>
+            <fieldset>
+              <legend class="visually-hidden">Pret a accepter l'aide</legend>
+              <label class="option"><input type="radio" name="help" value="Oui" required /> Oui</label>
+              <label class="option"><input type="radio" name="help" value="Non" required /> Non</label>
+            </fieldset>
+          </article>
+
+          <p id="error" class="error" role="alert" aria-live="assertive"></p>
+
+          <div class="actions">
+            <button type="button" id="prevBtn" class="secondary" disabled>Precedent</button>
+            <button type="button" id="nextBtn">Suivant</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result" id="videoSection" hidden>
+        <h1>Merci pour tes reponses</h1>
+        <p>Tu peux maintenant regarder la video.</p>
+        <video controls playsinline preload="metadata" poster="" aria-label="Video d'accompagnement">
+          <source src="video.mp4" type="video/mp4" />
+          Votre navigateur ne supporte pas la lecture video.
+        </video>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

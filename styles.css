@@ -1,0 +1,177 @@
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --line: #d9d9d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 34rem;
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.progress-wrap {
+  margin-bottom: 1rem;
+}
+
+.progress-text {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 0.35rem;
+  background: #efefef;
+}
+
+#progressFill {
+  display: block;
+  height: 100%;
+  width: 20%;
+  background: #000;
+  transition: width 0.2s ease;
+}
+
+.slide {
+  animation: fade 0.2s ease;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 0.7rem;
+  color: var(--text);
+  background: var(--bg);
+}
+
+textarea {
+  resize: vertical;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1rem;
+}
+
+.option input {
+  width: auto;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+}
+
+button {
+  border: 1px solid #000;
+  background: #000;
+  color: #fff;
+  padding: 0.65rem 1rem;
+  min-width: 7rem;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: #000;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0.7rem 0 0;
+  min-height: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.result p {
+  margin-top: 0;
+}
+
+video {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 1.75rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
